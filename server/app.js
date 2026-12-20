@@ -71,12 +71,15 @@ app.use((err, req, res, next) => {
   return res.status(500).json({ success: false, message: 'Internal server error' });
 });
 
-// ─── Default Admin Setup ──────────────────────────────────────
-const DEFAULT_ADMIN_EMAIL    = 'admin@petmarket.com';
-const DEFAULT_ADMIN_NAME     = 'Admin';
-const DEFAULT_ADMIN_PASSWORD = 'Admin@123';
+// ─── Default Admin Setup (dev only — configure via ADMIN_EMAIL/ADMIN_PASSWORD env vars) ──────
+const DEFAULT_ADMIN_EMAIL    = process.env.ADMIN_EMAIL    || 'admin@petmarket.com';
+const DEFAULT_ADMIN_NAME     = process.env.ADMIN_NAME     || 'Admin';
+const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'ChangeMe@2026!';
 
 const ensureDefaultAdmin = async () => {
+  if (!DEFAULT_ADMIN_PASSWORD || DEFAULT_ADMIN_PASSWORD === 'ChangeMe@2026!') {
+    console.warn('⚠️  ADMIN_PASSWORD is not set in .env — using an insecure default. Set ADMIN_PASSWORD before going to production.');
+  }
   try {
     const [rows] = await db.execute(
       'SELECT id, password, role FROM users WHERE email = ?',
@@ -95,15 +98,16 @@ const ensureDefaultAdmin = async () => {
 
     const admin = rows[0];
     if (admin.role !== 'admin') {
-      console.warn(`⚠️ User ${DEFAULT_ADMIN_EMAIL} exists but is not an admin. Please fix this account manually.`);
+      console.warn(`⚠️ User ${DEFAULT_ADMIN_EMAIL} exists but is not an admin. Fix this account manually.`);
       return;
     }
 
     const valid = await bcrypt.compare(DEFAULT_ADMIN_PASSWORD, admin.password);
     if (!valid) {
+      // Dev convenience: sync password if env var changed
       const hashed = await bcrypt.hash(DEFAULT_ADMIN_PASSWORD, 12);
       await db.execute('UPDATE users SET password = ?, is_approved = 1, is_active = 1 WHERE id = ?', [hashed, admin.id]);
-      console.log(`✅ Default admin password reset for ${DEFAULT_ADMIN_EMAIL}`);
+      console.log(`✅ Default admin password synced for ${DEFAULT_ADMIN_EMAIL}`);
     }
   } catch (err) {
     console.error('ensureDefaultAdmin error:', err);
@@ -112,14 +116,18 @@ const ensureDefaultAdmin = async () => {
 
 // ─── Start ────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
-(async () => {
-  if (process.env.NODE_ENV !== 'production') {
-    await ensureDefaultAdmin();
-  }
-  app.listen(PORT, () => {
-    console.log(`🚀 Pet Marketplace API running on http://localhost:${PORT}`);
-    console.log(`   Environment: ${process.env.NODE_ENV || 'development'}`);
-  });
-})();
+
+// Only start HTTP server when run directly (not when imported by Vercel serverless)
+if (require.main === module) {
+  (async () => {
+    if (process.env.NODE_ENV !== 'production') {
+      await ensureDefaultAdmin();
+    }
+    app.listen(PORT, () => {
+      console.log(`🚀 Pet Marketplace API running on http://localhost:${PORT}`);
+      console.log(`   Environment: ${process.env.NODE_ENV || 'development'}`);
+    });
+  })();
+}
 
 module.exports = app;

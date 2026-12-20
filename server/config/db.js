@@ -3,7 +3,7 @@ const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
   host:               process.env.DB_HOST     || 'localhost',
-  port:               process.env.DB_PORT     || 3306,
+  port:               parseInt(process.env.DB_PORT) || 3306,
   user:               process.env.DB_USER     || 'root',
   password:           process.env.DB_PASSWORD || '',
   database:           process.env.DB_NAME     || 'pet_marketplace',
@@ -12,9 +12,11 @@ const pool = mysql.createPool({
   queueLimit:         0,
   // Return dates as strings (avoids timezone issues)
   dateStrings:        true,
+  // Enable SSL for cloud databases (TiDB Cloud, PlanetScale, Aiven, etc.)
+  ...(process.env.DB_SSL === 'true' && { ssl: { rejectUnauthorized: false } }),
 });
 
-// Verify connection on startup
+// Verify connection on startup (non-fatal in serverless environments)
 pool.getConnection()
   .then(conn => {
     console.log('✅ MySQL connected');
@@ -22,7 +24,7 @@ pool.getConnection()
   })
   .catch(err => {
     console.error('❌ MySQL connection failed:', err.message);
-    process.exit(1);
+    if (!process.env.VERCEL) process.exit(1);
   });
 
 module.exports = pool;

@@ -140,16 +140,41 @@ exports.getMe = async (req, res) => {
 
 // ─── PUT /api/auth/profile ───────────────────────────────────
 exports.updateProfile = async (req, res) => {
-  const { name, phone, shop_name, shop_desc } = req.body;
+  const { name, phone, shop_name, shop_desc, current_password, password: newPassword } = req.body;
   const avatar = req.file ? `/uploads/${req.file.filename}` : undefined;
 
   try {
+    // Handle optional password change
+    if (newPassword) {
+      if (!current_password) {
+        return res.status(400).json({ success: false, message: 'Current password is required to set a new password' });
+      }
+      if (newPassword.length < 6) {
+        return res.status(400).json({ success: false, message: 'New password must be at least 6 characters' });
+      }
+
+      const [rows] = await db.execute('SELECT password FROM users WHERE id = ?', [req.user.id]);
+      if (!rows.length) {
+        return res.status(404).json({ success: false, message: 'User not found' });
+      }
+
+      const valid = await bcrypt.compare(current_password, rows[0].password);
+      if (!valid) {
+        return res.status(400).json({ success: false, message: 'Current password is incorrect' });
+      }
+    }
+
     const updates  = [];
     const params   = [];
 
-    if (name)   { updates.push('name = ?');   params.push(name);  }
-    if (phone)  { updates.push('phone = ?');  params.push(phone); }
-    if (avatar) { updates.push('avatar = ?'); params.push(avatar);}
+    if (name)        { updates.push('name = ?');     params.push(name.trim()); }
+    if (phone)       { updates.push('phone = ?');    params.push(phone); }
+    if (avatar)      { updates.push('avatar = ?');   params.push(avatar); }
+    if (newPassword) {
+      const hashed = await bcrypt.hash(newPassword, 12);
+      updates.push('password = ?');
+      params.push(hashed);
+    }
 
     if (updates.length) {
       params.push(req.user.id);
