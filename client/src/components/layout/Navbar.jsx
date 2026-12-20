@@ -152,13 +152,21 @@ export default function Navbar() {
                         <Link to="/seller/orders" className="navbar__dropdown-item">
                           <ClipboardList size={15} /> Orders
                         </Link>
+                        <Link to="/profile" className="navbar__dropdown-item">
+                          <UserCircle size={15} /> Profile
+                        </Link>
                       </>
                     )}
 
                     {user.role === 'admin' && (
-                      <Link to="/admin" className="navbar__dropdown-item">
-                        <ShieldCheck size={15} /> Admin Panel
-                      </Link>
+                      <>
+                        <Link to="/admin" className="navbar__dropdown-item">
+                          <ShieldCheck size={15} /> Admin Panel
+                        </Link>
+                        <Link to="/profile" className="navbar__dropdown-item">
+                          <UserCircle size={15} /> Profile
+                        </Link>
+                      </>
                     )}
 
                     <hr className="navbar__dropdown-divider" />
