@@ -1,5 +1,5 @@
 /* components/layout/Navbar.jsx */
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useCartStore } from '../../store/cartStore';
@@ -17,6 +17,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
+  const dropRef = useRef(null);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -35,7 +36,19 @@ export default function Navbar() {
 
   useEffect(() => {
     setMenuOpen(false);
+    setDropOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!dropOpen) return;
+    const handleClickOutside = (e) => {
+      if (dropRef.current && !dropRef.current.contains(e.target)) {
+        setDropOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [dropOpen]);
 
   const handleLogout = () => {
     logout();
@@ -101,6 +114,7 @@ export default function Navbar() {
 
               {/* User dropdown */}
               <div
+                ref={dropRef}
                 className="navbar__user"
                 onClick={() => setDropOpen(!dropOpen)}
               >
