@@ -6,12 +6,15 @@
   border-radius:  var(--r-lg);
   border:         1px solid var(--border);
   overflow:       hidden;
-  transition:     transform .22s var(--ease), box-shadow .22s var(--ease);
+  transition:     transform .28s cubic-bezier(.165,.84,.44,1),
+                  box-shadow .28s cubic-bezier(.165,.84,.44,1),
+                  border-color .28s var(--ease);
   cursor:         pointer;
 }
 .pc:hover {
-  transform:  translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  transform:    translateY(-6px);
+  box-shadow:   var(--shadow-lg), 0 2px 8px rgba(74,124,89,.06);
+  border-color: rgba(74,124,89,.18);
 }
 
 /* Image */
@@ -24,9 +27,27 @@
 .pc__img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .35s var(--ease);
+  transition: transform .45s cubic-bezier(.165,.84,.44,1);
 }
-.pc:hover .pc__img { transform: scale(1.06); }
+.pc:hover .pc__img { transform: scale(1.07); }
+
+/* Light sweep on hover */
+.pc__img-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -50% auto -50% -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: rotate(16deg) translateX(-100%);
+  pointer-events: none;
+  transition: none;
+}
+.pc:hover .pc__img-wrap::after {
+  animation: cardLightSweep .6s var(--ease) forwards;
+}
+@keyframes cardLightSweep {
+  to { transform: rotate(16deg) translateX(500%); }
+}
 
 .pc__discount {
   position:  absolute;
@@ -37,6 +58,10 @@
   font-weight:700;
   padding:   3px 9px;
   border-radius: var(--r-full);
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1);
+}
+.pc:hover .pc__discount {
+  transform: scale(1.08) rotate(-3deg);
 }
 .pc__out {
   position:  absolute;

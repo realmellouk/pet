@@ -16,6 +16,7 @@ import { Login, Register } from './pages/Auth';
 // Lazy (split bundles)
 const ProductDetail   = lazy(() => import('./pages/ProductDetail'));
 const Cart            = lazy(() => import('./pages/Cart'));
+const Profile         = lazy(() => import('./pages/Profile'));
 const { OrderList, OrderDetail } = { OrderList: lazy(() => import('./pages/Orders').then(m => ({ default: m.OrderList }))), OrderDetail: lazy(() => import('./pages/Orders').then(m => ({ default: m.OrderDetail }))) };
 const SellerDashboard = lazy(() => import('./pages/seller/SellerDashboard'));
 const AdminDashboard  = lazy(() => import('./pages/admin/AdminDashboard'));
@@ -54,6 +55,11 @@ function Layout() {
             <Route path="/orders/:id" element={
               <ProtectedRoute>
                 <OrderDetail />
+              </ProtectedRoute>
+            } />
+            <Route path="/profile" element={
+              <ProtectedRoute>
+                <Profile />
               </ProtectedRoute>
             } />
 

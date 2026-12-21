@@ -552,6 +552,9 @@ export default function Home() {
             <img
               src={premiumWinkingCatBanner}
               alt=""
+              loading="lazy"
+              width="400"
+              height="400"
             />
             <div className="seller-cta__photo-glass">
               <Sparkles size={16} strokeWidth={2} />
