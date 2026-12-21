@@ -1,6 +1,7 @@
 /* pages/Products.jsx */
 import { useState, useEffect } from 'react';
 import { useSearchParams }     from 'react-router-dom';
+import { motion }              from 'framer-motion';
 import { productAPI }          from '../api/axios';
 import ProductCard             from '../components/common/ProductCard';
 import {
@@ -360,9 +361,28 @@ export default function Products() {
               </div>
             ) : (
               <>
-                <div className={viewMode === 'grid' ? 'grid-4' : 'list-view'}>
-                  {products.map(p => <ProductCard key={p.id} product={p} listMode={viewMode === 'list'} />)}
-                </div>
+                <motion.div
+                  key={JSON.stringify(filters)}
+                  className={viewMode === 'grid' ? 'grid-4' : 'list-view'}
+                  initial="hidden"
+                  animate="visible"
+                  variants={{
+                    hidden:  { opacity: 0 },
+                    visible: { opacity: 1, transition: { staggerChildren: 0.06, delayChildren: 0.05 } }
+                  }}
+                >
+                  {products.map(p => (
+                    <motion.div
+                      key={p.id}
+                      variants={{
+                        hidden:  { opacity: 0, y: 20 },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: [.25,.46,.45,.94] } }
+                      }}
+                    >
+                      <ProductCard product={p} listMode={viewMode === 'list'} />
+                    </motion.div>
+                  ))}
+                </motion.div>
 
                 {/* Pagination */}
                 {pagination.pages > 1 && (
