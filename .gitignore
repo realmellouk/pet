@@ -35,3 +35,9 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+
+# Claude Code local settings
+.claude/
+
+# Vite dependency cache
+**/node_modules/.vite/
