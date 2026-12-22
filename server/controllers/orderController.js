@@ -153,9 +153,20 @@ exports.getOrderDetail = async (req, res) => {
 
     const order = orders[0];
 
-    // Authorization: buyer sees own, seller sees own items, admin sees all
+    // Authorization: buyers see only their own orders
     if (req.user.role === 'buyer' && order.buyer_id !== req.user.id) {
       return res.status(403).json({ success: false, message: 'Forbidden' });
+    }
+
+    // Authorization: sellers see only orders containing their own items
+    if (req.user.role === 'seller') {
+      const [sellerItems] = await db.execute(
+        'SELECT id FROM order_items WHERE order_id = ? AND seller_id = ? LIMIT 1',
+        [id, req.user.id]
+      );
+      if (!sellerItems.length) {
+        return res.status(403).json({ success: false, message: 'Forbidden' });
+      }
     }
 
     const [items] = await db.execute(
@@ -203,12 +214,37 @@ exports.getSellerOrders = async (req, res) => {
 };
 
 // ─── PUT /api/orders/:id/status ───────────────────────────────
+const VALID_ORDER_STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
+
 exports.updateOrderStatus = async (req, res) => {
   const { id } = req.params;
   const { status } = req.body;
 
+  if (!VALID_ORDER_STATUSES.includes(status)) {
+    return res.status(400).json({
+      success: false,
+      message: `Invalid status. Must be one of: ${VALID_ORDER_STATUSES.join(', ')}`,
+    });
+  }
+
   try {
-    await db.execute('UPDATE orders SET status = ? WHERE id = ?', [status, id]);
+    // Sellers may only update orders that contain their own items
+    if (req.user.role === 'seller') {
+      const [sellerItems] = await db.execute(
+        'SELECT id FROM order_items WHERE order_id = ? AND seller_id = ? LIMIT 1',
+        [id, req.user.id]
+      );
+      if (!sellerItems.length) {
+        return res.status(403).json({ success: false, message: 'Forbidden' });
+      }
+    }
+
+    const [result] = await db.execute(
+      'UPDATE orders SET status = ? WHERE id = ?', [status, id]
+    );
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ success: false, message: 'Order not found' });
+    }
     return res.json({ success: true, message: 'Order status updated' });
   } catch (err) {
     console.error('updateOrderStatus error:', err);
