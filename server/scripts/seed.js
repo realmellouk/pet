@@ -51,6 +51,8 @@ const USERS = [
 
 // ─── Demo Products ────────────────────────────────────────────
 // seller_index: 0 = seller1, 1 = seller2
+// NOTE: Product images below are CC0 placeholder images (placehold.co).
+// Replace with real product images before going live.
 const PRODUCTS = [
   {
     seller_index: 0, category_slug: 'dog-food', pet_type: 'dog',
@@ -58,7 +60,7 @@ const PRODUCTS = [
     description: 'High-protein, grain-free recipe made with real chicken as the first ingredient. Supports lean muscle mass and healthy digestion. No artificial preservatives.',
     price: 42.99, compare_price: 54.99, stock: 150, brand: 'PawPerfect',
     rating: 4.8, review_count: 42, sales_count: 180,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/c8a06e/ffffff?text=Dog+Food'],
   },
   {
     seller_index: 1, category_slug: 'dog-food', pet_type: 'dog',
@@ -66,7 +68,7 @@ const PRODUCTS = [
     description: 'USDA-certified organic ingredients. No soy, corn, or wheat. Packed with antioxidants from sweet potato. Ideal for sensitive stomachs.',
     price: 56.00, compare_price: null, stock: 75, brand: 'Nature\'s Paws',
     rating: 4.6, review_count: 28, sales_count: 95,
-    images: ['https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/b89060/ffffff?text=Organic+Dog+Food'],
   },
   {
     seller_index: 0, category_slug: 'cat-food', pet_type: 'cat',
@@ -74,7 +76,7 @@ const PRODUCTS = [
     description: 'Rich in Omega-3 fatty acids for a silky coat and healthy joints. No fillers, no by-products. Cats go wild for it.',
     price: 36.50, compare_price: 44.00, stock: 200, brand: 'PawPerfect',
     rating: 4.9, review_count: 67, sales_count: 320,
-    images: ['https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/8b7355/ffffff?text=Cat+Food'],
   },
   {
     seller_index: 1, category_slug: 'cat-food', pet_type: 'cat',
@@ -82,7 +84,7 @@ const PRODUCTS = [
     description: 'Six different flavors to introduce kittens to balanced nutrition. DHA for brain development. No added sugar or salt.',
     price: 24.99, compare_price: null, stock: 60, brand: 'Nature\'s Paws',
     rating: 4.7, review_count: 19, sales_count: 55,
-    images: ['https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/7a6448/ffffff?text=Kitten+Food'],
   },
   {
     seller_index: 0, category_slug: 'toys-play', pet_type: 'dog',
@@ -90,7 +92,7 @@ const PRODUCTS = [
     description: 'Slow-feed toy that makes dogs work for their meals. Adjustable difficulty, dishwasher safe. Great for mental stimulation.',
     price: 19.99, compare_price: 26.99, stock: 300, brand: 'PawPerfect',
     rating: 4.5, review_count: 88, sales_count: 410,
-    images: ['https://images.unsplash.com/photo-1512939050373-26749e1a0af7?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/5a9b7a/ffffff?text=Dog+Toy'],
   },
   {
     seller_index: 1, category_slug: 'toys-play', pet_type: 'cat',
@@ -98,7 +100,7 @@ const PRODUCTS = [
     description: 'Five interchangeable feather and crinkle attachments. Extendable wand 90–180cm. Encourages natural hunting instincts.',
     price: 12.50, compare_price: null, stock: 180, brand: 'Nature\'s Paws',
     rating: 4.3, review_count: 34, sales_count: 160,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/4a8a6a/ffffff?text=Cat+Toy'],
   },
   {
     seller_index: 0, category_slug: 'grooming', pet_type: 'dog',
@@ -106,7 +108,7 @@ const PRODUCTS = [
     description: 'Gentle, tearless formula. Soothes itchy skin with colloidal oatmeal and aloe vera. pH-balanced for dogs. No parabens.',
     price: 15.99, compare_price: 19.99, stock: 120, brand: 'PawPerfect',
     rating: 4.6, review_count: 52, sales_count: 230,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/9b7a5a/ffffff?text=Dog+Shampoo'],
   },
   {
     seller_index: 1, category_slug: 'grooming', pet_type: 'cat',
@@ -114,7 +116,7 @@ const PRODUCTS = [
     description: 'Retractable stainless steel pins. One button cleans the brush instantly. Works on all coat lengths. Ergonomic anti-slip handle.',
     price: 22.00, compare_price: 28.00, stock: 95, brand: 'Nature\'s Paws',
     rating: 4.8, review_count: 73, sales_count: 290,
-    images: ['https://images.unsplash.com/photo-1512939050373-26749e1a0af7?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/8a6a4a/ffffff?text=Pet+Brush'],
   },
   {
     seller_index: 0, category_slug: 'health-vet', pet_type: 'dog',
@@ -122,7 +124,7 @@ const PRODUCTS = [
     description: 'Glucosamine + Chondroitin + MSM formula. Soft chew, bacon flavor. 90-count supply. Supports mobility in senior dogs.',
     price: 34.99, compare_price: 42.00, stock: 85, brand: 'PawPerfect',
     rating: 4.7, review_count: 29, sales_count: 115,
-    images: ['https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/5a7a9b/ffffff?text=Joint+Chews'],
   },
   {
     seller_index: 1, category_slug: 'health-vet', pet_type: 'cat',
@@ -130,7 +132,7 @@ const PRODUCTS = [
     description: 'Alcohol-free drops with valerian root, chamomile, and passionflower. Safe for daily use. Helps during travel, vet visits, loud events.',
     price: 18.00, compare_price: null, stock: 140, brand: 'Nature\'s Paws',
     rating: 4.4, review_count: 16, sales_count: 48,
-    images: ['https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/4a6a8a/ffffff?text=Calming+Drops'],
   },
   {
     seller_index: 0, category_slug: 'beds-furniture', pet_type: 'dog',
@@ -138,7 +140,7 @@ const PRODUCTS = [
     description: 'Medical-grade memory foam with waterproof liner. Machine-washable cover. 90×60cm. Ideal for large breeds or dogs with joint issues.',
     price: 79.99, compare_price: 99.99, stock: 40, brand: 'PawPerfect',
     rating: 4.9, review_count: 44, sales_count: 88,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/9b5a7a/ffffff?text=Dog+Bed'],
   },
   {
     seller_index: 1, category_slug: 'beds-furniture', pet_type: 'cat',
@@ -146,7 +148,7 @@ const PRODUCTS = [
     description: 'Self-warming hooded cave with plush sherpa interior. 50cm diameter. Machine washable. Cats love the enclosed, secure feeling.',
     price: 44.50, compare_price: 55.00, stock: 65, brand: 'Nature\'s Paws',
     rating: 4.6, review_count: 38, sales_count: 125,
-    images: ['https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/8a4a6a/ffffff?text=Cat+Bed'],
   },
   {
     seller_index: 0, category_slug: 'bird-supplies', pet_type: 'bird',
@@ -154,7 +156,7 @@ const PRODUCTS = [
     description: 'Handcrafted blend of sunflower seeds, millet, dried papaya, and safflower. No artificial colors. Suitable for parakeets and cockatiels.',
     price: 11.99, compare_price: null, stock: 200, brand: 'PawPerfect',
     rating: 4.5, review_count: 22, sales_count: 76,
-    images: ['https://images.unsplash.com/photo-1512939050373-26749e1a0af7?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/5a9b7a/ffffff?text=Bird+Food'],
   },
   {
     seller_index: 1, category_slug: 'bird-supplies', pet_type: 'bird',
@@ -162,7 +164,7 @@ const PRODUCTS = [
     description: 'Two adjustable perches + rope swing + bell toy. Quick-mount clips. Safe stainless steel, no zinc or lead coatings.',
     price: 16.75, compare_price: 21.00, stock: 55, brand: 'Nature\'s Paws',
     rating: 4.3, review_count: 11, sales_count: 32,
-    images: ['https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/4a8a6a/ffffff?text=Bird+Perch'],
   },
   {
     seller_index: 0, category_slug: 'fish-aquatic', pet_type: 'fish',
@@ -170,7 +172,7 @@ const PRODUCTS = [
     description: 'Enhances natural colors with astaxanthin and spirulina. Protein-rich with shrimp meal. For all tropical freshwater fish. 100g.',
     price: 9.50, compare_price: null, stock: 300, brand: 'PawPerfect',
     rating: 4.7, review_count: 55, sales_count: 290,
-    images: ['https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/3d85c8/ffffff?text=Fish+Food'],
   },
   {
     seller_index: 1, category_slug: 'fish-aquatic', pet_type: 'fish',
@@ -178,7 +180,7 @@ const PRODUCTS = [
     description: 'Clip-on design. 24-hour timer. Full spectrum + moonlight mode. Promotes plant growth. For tanks up to 40L.',
     price: 28.99, compare_price: 35.00, stock: 48, brand: 'Nature\'s Paws',
     rating: 4.4, review_count: 17, sales_count: 44,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/2d75b8/ffffff?text=Aquarium+Light'],
   },
   {
     seller_index: 0, category_slug: 'dog-food', pet_type: 'dog',
@@ -186,7 +188,7 @@ const PRODUCTS = [
     description: 'Small, low-calorie training treats. Only 3 calories each. Made with real chicken and wild blueberries. No artificial flavors. 200g.',
     price: 8.99, compare_price: 11.99, stock: 500, brand: 'PawPerfect',
     rating: 4.9, review_count: 101, sales_count: 650,
-    images: ['https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/d4a070/ffffff?text=Training+Treats'],
   },
   {
     seller_index: 1, category_slug: 'cat-food', pet_type: 'cat',
@@ -194,7 +196,7 @@ const PRODUCTS = [
     description: 'Single ingredient: free-range turkey. No additives, preservatives, or fillers. 100% protein. Great as a meal topper or standalone treat. 50g.',
     price: 14.00, compare_price: null, stock: 100, brand: 'Nature\'s Paws',
     rating: 4.8, review_count: 36, sales_count: 140,
-    images: ['https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/9b7060/ffffff?text=Cat+Treat'],
   },
   {
     seller_index: 0, category_slug: 'toys-play', pet_type: 'dog',
@@ -202,7 +204,7 @@ const PRODUCTS = [
     description: 'Natural cotton rope in four different shapes. Cleans teeth, massages gums. Colors-safe vegetable dyes. Great for teething puppies.',
     price: 17.99, compare_price: 22.99, stock: 220, brand: 'PawPerfect',
     rating: 4.4, review_count: 63, sales_count: 275,
-    images: ['https://images.unsplash.com/photo-1512939050373-26749e1a0af7?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/6a9b5a/ffffff?text=Rope+Toy'],
   },
   {
     seller_index: 1, category_slug: 'health-vet', pet_type: 'dog',
@@ -210,7 +212,7 @@ const PRODUCTS = [
     description: 'Supports gut microbiome balance. 5 billion CFU per serving. Tasteless — sprinkle on any food. 30-day supply.',
     price: 29.99, compare_price: 36.00, stock: 110, brand: 'Nature\'s Paws',
     rating: 4.6, review_count: 24, sales_count: 82,
-    images: ['https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80'],
+    images: ['https://placehold.co/800x600/5a7a9b/ffffff?text=Probiotic+Powder'],
   },
 ];
 

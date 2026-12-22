@@ -13,7 +13,7 @@
   background:
     linear-gradient(90deg, rgba(255,250,240,.98) 0%, rgba(255,250,240,.9) 36%, rgba(255,250,240,.54) 62%, rgba(255,250,240,.24) 100%),
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(245,235,211,.18)),
-    url("https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=1800&q=90") center right / cover no-repeat;
+    url("https://placehold.co/1800x900/f5ebe8/c8a06e?text=PetMarket") center right / cover no-repeat;
 }
 
 .premium-hero::before {
@@ -1224,7 +1224,7 @@
     padding: 106px 0 70px;
     background:
       linear-gradient(180deg, rgba(255,250,240,.96), rgba(255,250,240,.82)),
-      url("https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=1300&q=85") center / cover no-repeat;
+      url("https://placehold.co/1300x700/f5ebe8/c8a06e?text=PetMarket") center / cover no-repeat;
   }
 
   .premium-hero__inner {

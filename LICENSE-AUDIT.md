@@ -8,7 +8,9 @@
 
 ## Summary
 
-All npm dependencies are MIT or BSD-3-Clause licensed. Source code is original work. Demo product seed data references Unsplash CDN image URLs — buyers must replace with their own licensed product images before commercial use. Co-authorship with `realmellouk` noted; written consent from all rights holders required before commercial listing.
+All npm dependencies are MIT or BSD-3-Clause licensed. Source code is original work. All demo product seed images, hero background images, and auth page images have been replaced with CC0 `placehold.co` placeholder images — no Unsplash URLs remain in source or build artifacts. Co-authorship with `realmellouk` noted; written consent from all rights holders required before commercial listing.
+
+**Unsplash removal verified:** 2026-12-22 — zero Unsplash URLs in `client/src/**`, `server/scripts/**`, or `client/dist/**`.
 
 ---
 
@@ -37,16 +39,18 @@ All npm dependencies are MIT or BSD-3-Clause licensed. Source code is original w
 | multer 1.4.5-lts.1 | npm | LinusU | MIT | YES | YES | None | INCLUDED |
 | morgan 1.10.0 | npm | Morgan contributors | MIT | YES | YES | None | INCLUDED |
 | nodemon 3.0.2 | npm | Remy Sharp | MIT | YES | YES | None | INCLUDED (dev) |
-| Demo product images (seed.js) | Images | Unsplash CDN URLs | Unsplash License | Display: YES | Redistribution in template: UNVERIFIED | Varies | BUYER TO REPLACE — see note |
+| Demo product images (seed.js) | Images | placehold.co (CC0) | CC0 Public Domain | YES | YES | None | INCLUDED — replace with real photos before go-live |
+| Home page images (Home.jsx) | Images | placehold.co (CC0) | CC0 Public Domain | YES | YES | None | INCLUDED — replace with real photos before go-live |
+| Auth page images (Auth.jsx) | Images | placehold.co (CC0) | CC0 Public Domain | YES | YES | None | INCLUDED — replace with real photos before go-live |
 | `client/src/assets/premium-winking-cat-banner.png` | Image | Verify source before redistribution | UNVERIFIED | — | — | — | BUYER TO VERIFY |
 
 ---
 
 ## Seed Data Image Note
 
-The demo seed script (`server/scripts/seed.js`) generates 20 sample products with image URLs pointing to the Unsplash CDN (`images.unsplash.com`). The [Unsplash License](https://unsplash.com/license) permits use in products and services but does not permit redistribution of photos in a "competing service" or as a template image collection.
+All demo images in `server/scripts/seed.js`, `client/src/pages/Home.jsx`, `client/src/pages/Home.css`, and `client/src/pages/Auth.jsx` have been replaced with `placehold.co` placeholder images. `placehold.co` generates placeholder images on-demand with no copyright restrictions (CC0 / public domain equivalent). No Unsplash, Pexels, Pixabay, or other licensed CDN images remain in the codebase.
 
-**Action required:** Buyers must replace all demo product images with their own licensed product photography before distributing or deploying the platform commercially. The seed data is for local development only and should not be used in production.
+**Action for buyers:** Replace placeholder images with real licensed product photography before launching publicly. The seed images use descriptive text labels (e.g. `?text=Dog+Food`) to identify what each image slot represents.
 
 ---
 
@@ -71,7 +75,7 @@ The admin account default password (`Admin@123`) referenced in historical TODO.m
 |---|---|
 | npm dependencies | ✅ CLEARED — MIT/BSD-3-Clause |
 | Source code | ✅ CLEARED — original work (co-author consent required) |
-| Demo images (seed) | ⚠️ BUYER TO REPLACE — Unsplash redistribution unverified |
-| Banner image | ⚠️ BUYER TO VERIFY — source unconfirmed |
+| Demo images (seed, Home, Auth) | ✅ CLEARED — placehold.co CC0, no Unsplash remaining |
+| Banner image (premium-winking-cat-banner.png) | ⚠️ BUYER TO VERIFY — source unconfirmed |
 | Co-authorship | ⚠️ CONDITIONAL — written consent from realmellouk needed |
-| **Overall** | **CONDITIONALLY CLEARED** — pending co-author consent and image replacement |
+| **Overall** | **CONDITIONALLY CLEARED** — pending co-author consent only; image issue resolved |

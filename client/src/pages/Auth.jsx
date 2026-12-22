@@ -58,16 +58,17 @@ export function Login() {
           Don't have an account? <Link to="/register">Sign Up</Link>
         </p>
 
-        {/* Demo accounts */}
+        {/* Demo accounts — credentials set via ADMIN_EMAIL / ADMIN_PASSWORD env vars */}
         <div className="auth-demo">
-          <p>Demo accounts:</p>
-          <code>admin@petmarket.com / Admin@123</code>
+          <p>Demo accounts (seed data):</p>
+          <code>seller1@demo.com / Demo@1234</code><br />
+          <code>buyer@demo.com / Demo@1234</code>
         </div>
       </div>
 
       <div className="auth-visual">
-        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=700&q=80"
-          alt="Happy dog" />
+        <img src="https://placehold.co/700x700/1a3a4a/e8f0f4?text=Welcome+Back"
+          alt="Welcome back to PetMarket" />
         <div className="auth-visual__overlay">
           <blockquote>"The best things in life have fur."</blockquote>
         </div>
@@ -161,8 +162,8 @@ export function Register() {
       </div>
 
       <div className="auth-visual">
-        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=700&q=80"
-          alt="Happy cat" />
+        <img src="https://placehold.co/700x700/2a4a3a/e8f4f0?text=Join+PetMarket"
+          alt="Join PetMarket" />
         <div className="auth-visual__overlay">
           <blockquote>"Every pet deserves the best."</blockquote>
         </div>

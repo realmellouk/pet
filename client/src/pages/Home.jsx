@@ -41,13 +41,15 @@ const VALUE_CARDS = [
   },
 ];
 
+// NOTE FOR BUYERS: Replace these placeholder images with your own licensed pet photos.
+// Current images are CC0 placeholders (placehold.co) — replace before production launch.
 const animalShowcase = [
   {
     key: 'dog',
     name: 'Dogs',
     subtitle: 'Heroic companions, elevated daily rituals.',
     Icon: Dog,
-    image: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/c8a06e/ffffff?text=Dogs',
     position: 'center 45%',
   },
   {
@@ -55,7 +57,7 @@ const animalShowcase = [
     name: 'Cats',
     subtitle: 'Elegant comfort for calm, curious homes.',
     Icon: Cat,
-    image: 'https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/8b7355/ffffff?text=Cats',
     position: 'center 42%',
   },
   {
@@ -63,7 +65,7 @@ const animalShowcase = [
     name: 'Birds',
     subtitle: 'Bright care for expressive, graceful companions.',
     Icon: Bird,
-    image: 'https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/5a9b7a/ffffff?text=Birds',
     position: 'center 38%',
   },
   {
@@ -71,7 +73,7 @@ const animalShowcase = [
     name: 'Fish',
     subtitle: 'Cinematic aquarium calm for peaceful spaces.',
     Icon: Fish,
-    image: 'https://images.unsplash.com/photo-1524704796725-9fc3044a58b2?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/3d85c8/ffffff?text=Fish',
     position: 'center 50%',
   },
   {
@@ -79,7 +81,7 @@ const animalShowcase = [
     name: 'Rabbits',
     subtitle: 'Soft habitats and gentle care for quiet bonds.',
     Icon: Rabbit,
-    image: 'https://images.unsplash.com/photo-1452857297128-d9c29adba80b?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/a07a5a/ffffff?text=Rabbits',
     position: 'center 45%',
   },
   {
@@ -87,7 +89,7 @@ const animalShowcase = [
     name: 'Reptiles',
     subtitle: 'Exotic habitats with precise, premium care.',
     Icon: Turtle,
-    image: 'https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&fit=crop&w=1200&q=90',
+    image: 'https://placehold.co/1200x600/5a7a4a/ffffff?text=Reptiles',
     position: 'center 45%',
   },
 ];
@@ -96,32 +98,32 @@ const lifestyleShowcase = [
   {
     title: 'Architectural pet homes',
     text: 'Warm spaces designed around comfort.',
-    image: 'https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/e0d8cc/5a4a3a?text=Pet+Homes',
   },
   {
     title: 'Premium nutrition moments',
     text: 'Clean ingredients, beautifully served.',
-    image: 'https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/d4c8a0/4a3a1a?text=Nutrition',
   },
   {
     title: 'Boutique walking gear',
     text: 'Soft materials for daily rituals.',
-    image: 'https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/c8d4a0/3a4a1a?text=Walking+Gear',
   },
   {
     title: 'Calm wellness care',
     text: 'Thoughtful grooming and recovery.',
-    image: 'https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/a0c8d4/1a3a4a?text=Wellness',
   },
   {
     title: 'Cozy rest essentials',
     text: 'Textures made for slower evenings.',
-    image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/d4a0c8/4a1a3a?text=Rest',
   },
   {
     title: 'Playful design objects',
     text: 'Toys that look good at home.',
-    image: 'https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?auto=format&fit=crop&w=1000&q=90',
+    image: 'https://placehold.co/1000x700/d4d4a0/4a4a1a?text=Playtime',
   },
 ];
 
@@ -131,42 +133,42 @@ const heroOrbitAnimals = [
     name: 'Dogs',
     subtitle: 'Heroic daily companions',
     Icon: Dog,
-    image: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/c8a06e/ffffff?text=Dogs',
   },
   {
     key: 'cat',
     name: 'Cats',
     subtitle: 'Quiet elegance at home',
     Icon: Cat,
-    image: 'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/8b7355/ffffff?text=Cats',
   },
   {
     key: 'bird',
     name: 'Birds',
     subtitle: 'Colorful bright rituals',
     Icon: Bird,
-    image: 'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/5a9b7a/ffffff?text=Birds',
   },
   {
     key: 'fish',
     name: 'Fish',
     subtitle: 'Calm aquatic worlds',
     Icon: Fish,
-    image: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/3d85c8/ffffff?text=Fish',
   },
   {
     key: 'rabbit',
     name: 'Rabbits',
     subtitle: 'Warm gentle comfort',
     Icon: Rabbit,
-    image: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/a07a5a/ffffff?text=Rabbits',
   },
   {
     key: 'reptile',
     name: 'Reptiles',
     subtitle: 'Exotic habitat care',
     Icon: Turtle,
-    image: 'https://images.unsplash.com/photo-1504450874802-0ba2bcd9b5ae?auto=format&fit=crop&w=900&q=92',
+    image: 'https://placehold.co/900x900/5a7a4a/ffffff?text=Reptiles',
   },
 ];
 
