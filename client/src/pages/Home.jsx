@@ -17,10 +17,11 @@ const TRUST_BADGES = [
   { Icon: Truck, label: 'Fast delivery' },
 ];
 
+// NOTE FOR BUYERS: Replace these placeholder stats with your own real metrics once live.
 const STATS = [
-  { value: '10k+', label: 'Premium products' },
-  { value: '500+', label: 'Trusted sellers' },
-  { value: '50k+', label: 'Happy pet families' },
+  { value: '—', label: 'Products listed' },
+  { value: '—', label: 'Verified sellers' },
+  { value: '—', label: 'Orders fulfilled' },
 ];
 
 const VALUE_CARDS = [
